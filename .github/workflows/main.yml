@@ -1,3 +1,4 @@
+
 name: Build LOGHOST-Z-AI APK
 
 on:
@@ -12,6 +13,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          unzip -o LOGHOST-Z-AI-source.zip -d .
+          test -f app/build.gradle.kts
 
       - name: Setup Java
         uses: actions/setup-java@v4
