@@ -17,7 +17,11 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -o LOGHOST-Z-AI-source.zip -d .
-          test -f app/build.gradle.kts
+          test -f LOGHOST-Z-AI/app/build.gradle.kts
+          cp -r LOGHOST-Z-AI/app .
+          cp LOGHOST-Z-AI/settings.gradle.kts .
+          cp LOGHOST-Z-AI/build.gradle.kts .
+          cp LOGHOST-Z-AI/gradle.properties .
 
       - name: Setup Java
         uses: actions/setup-java@v4
